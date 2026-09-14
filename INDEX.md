@@ -13,6 +13,8 @@ the spread is the finding.
 | 2026-09-06 | [iPhone 16e](tests/2026-09-06-iphone-16e-google-fi-cubic.md) | Google Fi | ipheth | 2.0 | cubic | 25.449 / 46.284 / 54.240 | 79.867 | 39.181 ms | usable |
 | 2026-09-06 | [Pixel 9a](tests/2026-09-06-pixel-9a-att-superspeed.md) | AT&T | cdc_ncm | 3.0 | cubic | 49.091 / 51.870 / 4.387 | 8.215 | 21.122 ms | poor |
 | 2026-09-06 | [iPhone 17 Pro](tests/2026-09-06-iphone-17-pro-att-superspeed.md) | AT&T | ipheth | 3.0 | cubic | 10.872 / 19.379 / 16.698 | 21.246 | 85.105 ms | usable |
+| 2026-09-06 | [iPhone 17 Pro](tests/2026-09-06-iphone-17-pro-att-cubic.md) | AT&T | ipheth | 2.0 | cubic | 98.217 / 101.155 / 17.982 | 144.872 | 36.559 ms | usable |
+| 2026-09-06 | [iPhone 17 Pro](tests/2026-09-06-iphone-17-pro-att-usba-cubic.md) | AT&T | ipheth | 2.0 | cubic | 104.676 / 113.036 / 99.101 | 181.118 | 38.556 ms | good |
 | 2026-09-05 | [Galaxy Z Flip4](tests/2026-09-05-galaxy-z-flip4-google-fi.md) | Google Fi | rndis_host | 2.0 | bbr | 38.540 / 33.193 / 33.373 | 71.336 | 28.202 ms | good |
 | 2026-09-05 | [Pixel 8a](tests/2026-09-05-pixel-8a-google-fi.md) | Google Fi | cdc_ncm | 2.0 | bbr | 58.372 / 61.339 / 67.936 | 167.951 | 28.278 ms | good |
 | 2026-09-05 | [Galaxy Z Flip6](tests/2026-09-05-galaxy-z-flip6-google-fi-retest.md) | Google Fi | rndis_host | 2.0 | bbr | 97.583 / 109.760 / 105.418 | 217.599 | 39.783 ms | good |
