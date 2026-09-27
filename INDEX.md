@@ -5,6 +5,7 @@ the spread is the finding.
 
 | Date | Phone | Carrier | Driver | Bus | CC | Single (Mbps) | Par-4 | RTT avg | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-09-27 | [iPhone 17 Pro](tests/2026-09-27-iphone-17-pro-att-bbr-thunderbolt.md) | AT&T | ipheth | 3.2 | bbr | 144.9 / 178.1 / 167.3 | 431.1 | 19.914 ms | good |
 | 2026-09-08 | [iPhone 17 Pro](tests/2026-09-08-iphone-17-pro-att-bbr-thunderbolt-retest.md) | AT&T | ipheth | 3.2 | bbr | 100.848 / 127.493 / 91.988 | 317.250 | 31.314 ms | good |
 | 2026-09-08 | [iPhone 17 Pro](tests/2026-09-08-iphone-17-pro-att-bbr-thunderbolt.md) | AT&T | ipheth | 3.2 | bbr | 115.395 / 125.698 / 129.642 | 282.496 | 36.516 ms | good |
 | 2026-09-08 | [iPhone 17 Pro](tests/2026-09-08-iphone-17-pro-att-bbr.md) | AT&T | ipheth | 3.0 | bbr | 134.930 / 113.576 / 123.229 | 365.185 | 36.715 ms | good |
