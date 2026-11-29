@@ -4,12 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A markdown-as-database of USB tethering performance tests. There is no source
-code, build system, formatter, linter or test runner — nothing here is
-executable and there is nothing to compile or run.
+A markdown-as-database of USB tethering performance tests. The only code is
+the helper scripts in `bin/`; there is no build step and no test framework.
 
 `tests/` holds test *records* (one markdown file per measurement session), not
 test code. Do not go looking for a test framework.
+
+## Commands
+
+`make test` (offline: scripts start, record `id` matches filename, `INDEX.md`
+covers every record and links no missing file), `make lint` / `make ruff`
+(ruff check + format check on `bin/` Python scripts), `make check` (both),
+`make clean`. None of them measures; measuring is the `new-test` skill.
 
 The format spec, full field reference and diagnostic rubric are in the README
 and are authoritative:
