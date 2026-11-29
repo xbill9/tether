@@ -5,6 +5,7 @@ the spread is the finding.
 
 | Date | Phone | Carrier | Driver | Bus | CC | Single (Mbps) | Par-4 | RTT avg | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-29 | [Pixel 9a](tests/2026-11-29-pixel-9a-google-fi.md) | Google Fi | cdc_ncm | 3.0 | bbr | 26.417 / 51.137 / 40.554 | 73.466 | 48.946 ms | usable |
 | 2026-09-27 | [iPhone 16e](tests/2026-09-27-iphone-16e-google-fi-bbr.md) | Google Fi | ipheth | 2.0 | bbr | 47.764 / 90.277 / 81.522 | 157.586 | 34.842 ms (IPv4) | good |
 | 2026-09-27 | [iPhone 17 Pro](tests/2026-09-27-iphone-17-pro-att-bbr-thunderbolt.md) | AT&T | ipheth | 3.2 | bbr | 144.9 / 178.1 / 167.3 | 431.1 | 19.914 ms | good |
 | 2026-09-08 | [iPhone 17 Pro](tests/2026-09-08-iphone-17-pro-att-bbr-thunderbolt-retest.md) | AT&T | ipheth | 3.2 | bbr | 100.848 / 127.493 / 91.988 | 317.250 | 31.314 ms | good |
