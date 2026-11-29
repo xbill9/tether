@@ -34,12 +34,16 @@ the spread is the finding.
 | 2026-09-05 | [Pixel 9a](tests/2026-09-05-pixel-9a-att-ttl65.md) | AT&T | cdc_ncm | 2.0 | bbr | 28.643 / 31.448 / 13.405 | 5.059 | 55.182 ms | poor |
 | 2026-09-05 | [Pixel 9a](tests/2026-09-05-pixel-9a-att-retest.md) | AT&T | cdc_ncm | 2.0 | bbr | 27.570 / 19.425 / 8.231 | 5.048 | 70.811 ms | poor |
 | 2026-09-05 | [iPhone 17 Pro](tests/2026-09-05-iphone-17-pro-att-usba-retest.md) | AT&T | ipheth | 2.0 | bbr | 69.571 / 73.760 / 73.673 | 153.656 | 42.021 ms | good |
+| 2026-09-05 | [iPhone 17 Pro](tests/2026-09-05-iphone-17-pro-att-usba.md) | AT&T | ipheth | 2.0 | bbr | 76 / 58 / 61 | 130 | 52.1 ms | usable |
 | 2026-09-05 | [iPhone 17 Pro](tests/2026-09-05-iphone-17-pro-att-retest.md) | AT&T | ipheth | 2.0 | bbr | 72.847 / 88.078 / 77.852 | 185.460 | 59.829 ms | good |
 | 2026-09-05 | [Motorola razr plus 2024](tests/2026-09-05-motorola-razr-plus-2024-google-fi.md) | Google Fi | rndis_host | 2.0 | bbr | 31.572 / 35.289 / 33.110 | 40.589 | 49.735 ms | usable |
 | 2026-09-05 | [Motorola razr plus 2023](tests/2026-09-05-motorola-razr-plus-2023-google-fi-retest.md) | Google Fi | rndis_host | 2.0 | bbr | 24.737 / 20.279 / 5.336 | 4.985 | 32.893 ms | poor |
+| 2026-09-05 | [Motorola razr plus 2023](tests/2026-09-05-motorola-razr-plus-2023-google-fi.md) | Google Fi | rndis_host | 2.0 | bbr | 71 / 84 / 89 | 221 | 38.3 ms | good |
 | 2026-09-05 | [Galaxy Z Flip5](tests/2026-09-05-galaxy-z-flip5-google-fi-usba.md) | Google Fi | rndis_host | 2.0 | bbr | 60.606 / 65.202 / 65.445 | 89.964 | 32.890 ms | usable |
 | 2026-09-05 | [Galaxy Z Flip5](tests/2026-09-05-galaxy-z-flip5-google-fi-retest2.md) | Google Fi | rndis_host | 2.0 | bbr | 90.159 / 79.699 / 81.291 | 221.204 | 40.975 ms | good |
 | 2026-09-05 | [Galaxy Z Flip5](tests/2026-09-05-galaxy-z-flip5-google-fi-retest.md) | Google Fi | rndis_host | 2.0 | bbr | 89.729 / 97.096 / 90.771 | 139.815 | 33.842 ms | usable |
+| 2026-09-05 | [Galaxy Z Flip5](tests/2026-09-05-galaxy-z-flip5-google-fi.md) | Google Fi | rndis_host | 2.0 | bbr | 99 / 111 / 112 | 237 | 42.0 ms | good |
+| 2026-09-05 | [iPhone 17 Pro](tests/2026-09-05-iphone-17-pro-att-cable3.md) | AT&T | ipheth | 2.0 | bbr | 55 / 25 / 68 | 101 | 45.9 ms | usable |
 | 2026-09-05 | [iPhone 17 Pro](tests/2026-09-05-iphone-17-pro-att-cable2-settled.md) | AT&T | ipheth | 2.0 | bbr | 64 / 57 / 59 | 85 | 54.2 ms | usable |
 | 2026-09-05 | [iPhone 17 Pro](tests/2026-09-05-iphone-17-pro-att-cable2.md) | AT&T | ipheth | 2.0 | bbr | 56 / 36 / 21 | 73 | 103.6 ms | poor |
 | 2026-09-05 | [Galaxy S24](tests/2026-09-05-galaxy-s24-google-fi-lte.md) | Google Fi | rndis_host | 2.0 | bbr | 115 / 113 / 143 | 263 | 22.0 ms | good |

@@ -28,8 +28,8 @@ Sizes are megabytes. Note that speed.cloudflare.com/__down refuses some of them:
 
 import argparse
 import shutil
-import subprocess
 import statistics
+import subprocess
 import sys
 import time
 
@@ -45,9 +45,20 @@ def transfer(size_mb, timeout):
     url = ENDPOINT.format(int(size_mb * 1_000_000))
     t0 = time.monotonic()
     p = subprocess.run(
-        ["curl", "-s", "-o", "/dev/null", "--no-keepalive",
-         "-w", "%{speed_download} %{http_code}", url],
-        capture_output=True, text=True, timeout=timeout,
+        [
+            "curl",
+            "-s",
+            "-o",
+            "/dev/null",
+            "--no-keepalive",
+            "-w",
+            "%{speed_download} %{http_code}",
+            url,
+        ],
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=False,
     )
     elapsed = time.monotonic() - t0
     if p.returncode != 0 or not p.stdout.strip():
@@ -60,16 +71,33 @@ def transfer(size_mb, timeout):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Interleaved A/B of two transfer sizes on one link.")
-    ap.add_argument("-a", type=float, default=8, metavar="MB",
-                    help="first size in MB (default 8, the repo's fixed size)")
-    ap.add_argument("-b", type=float, default=32, metavar="MB",
-                    help="second size in MB (default 32)")
-    ap.add_argument("-n", type=int, default=3, metavar="PAIRS",
-                    help="number of a/b pairs (default 3)")
+        description="Interleaved A/B of two transfer sizes on one link."
+    )
+    ap.add_argument(
+        "-a",
+        type=float,
+        default=8,
+        metavar="MB",
+        help="first size in MB (default 8, the repo's fixed size)",
+    )
+    ap.add_argument(
+        "-b",
+        type=float,
+        default=32,
+        metavar="MB",
+        help="second size in MB (default 32)",
+    )
+    ap.add_argument(
+        "-n",
+        type=int,
+        default=3,
+        metavar="PAIRS",
+        help="number of a/b pairs (default 3)",
+    )
     ap.add_argument("--timeout", type=int, default=120)
-    ap.add_argument("--yes", action="store_true",
-                    help="skip the metered-data confirmation")
+    ap.add_argument(
+        "--yes", action="store_true", help="skip the metered-data confirmation"
+    )
     args = ap.parse_args()
 
     if not shutil.which("curl"):
@@ -94,12 +122,15 @@ def main():
             offset = time.monotonic() - t_start
             n = len(runs) + 1
             if mbps is None:
-                print(f"{n:>2} {size:>6g}M {offset:>6.2f}s {elapsed:>8.3f}s "
-                      f"{'FAILED ' + code:>12}")
+                print(
+                    f"{n:>2} {size:>6g}M {offset:>6.2f}s {elapsed:>8.3f}s "
+                    f"{'FAILED ' + code:>12}"
+                )
                 runs.append((size, None))
                 continue
-            print(f"{n:>2} {size:>6g}M {offset:>6.2f}s {elapsed:>8.3f}s "
-                  f"{mbps:>9.1f} Mbps")
+            print(
+                f"{n:>2} {size:>6g}M {offset:>6.2f}s {elapsed:>8.3f}s {mbps:>9.1f} Mbps"
+            )
             runs.append((size, mbps))
     span = time.monotonic() - t_start
 
@@ -110,12 +141,16 @@ def main():
 
     a_mean, b_mean = statistics.fmean(a_vals), statistics.fmean(b_vals)
     print(f"\nwhole run spanned {span:.2f} s")
-    print(f"{args.a:g} MB mean {a_mean:8.2f} Mbps  "
-          f"(spread {max(a_vals)/min(a_vals):.2f}x, n={len(a_vals)})")
-    print(f"{args.b:g} MB mean {b_mean:8.2f} Mbps  "
-          f"(spread {max(b_vals)/min(b_vals):.2f}x, n={len(b_vals)})")
+    print(
+        f"{args.a:g} MB mean {a_mean:8.2f} Mbps  "
+        f"(spread {max(a_vals) / min(a_vals):.2f}x, n={len(a_vals)})"
+    )
+    print(
+        f"{args.b:g} MB mean {b_mean:8.2f} Mbps  "
+        f"(spread {max(b_vals) / min(b_vals):.2f}x, n={len(b_vals)})"
+    )
     hi, lo = (b_mean, a_mean) if b_mean >= a_mean else (a_mean, b_mean)
-    print(f"ratio {hi/lo:.2f}x")
+    print(f"ratio {hi / lo:.2f}x")
 
     # The overlap test is the finding. Two means differing is what a drifting
     # link produces anyway; two non-overlapping distributions is not.
@@ -127,9 +162,11 @@ def main():
     else:
         bigger = args.b if b_mean > a_mean else args.a
         print(f"NO OVERLAP - every {bigger:g} MB run beat every other run.")
-        print("Transfer size determines the result on this link. A single-vs-"
-              "aggregate gap measured at the smaller size is a property of the "
-              "size, not a per-flow cap.")
+        print(
+            "Transfer size determines the result on this link. A single-vs-"
+            "aggregate gap measured at the smaller size is a property of the "
+            "size, not a per-flow cap."
+        )
 
     pairs = [(a, b) for a, b in zip(a_vals, b_vals)]
     won = sum(1 for a, b in pairs if (b > a) == (b_mean > a_mean))
